@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COR-LVH validation gate</title>
+<style>
+:root{
+  --bg:#e9ecef; --panel:#ffffff; --panel2:#f4f6f8; --ink:#16191d; --muted:#667079; --line:#d3d9de;
+  --accent:#2f6fed; --ok:#16794a; --bad:#c62f2f; --warn:#9a6700; --track:#dfe4e8;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0d0f; --panel:#14171a; --panel2:#1b1f23; --ink:#e7eaed; --muted:#8b949c; --line:#2a3036;
+    --accent:#6ea0ff; --ok:#4cd08b; --bad:#ff6b6b; --warn:#e8b64c; --track:#262c31;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{max-width:980px;margin:0 auto;padding:28px 20px 8px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:1.35rem;font-weight:650;letter-spacing:-.01em}
+.status{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}
+main{max-width:980px;margin:0 auto;padding:16px 20px 48px;display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h2{margin:0 0 14px;font-size:.95rem;font-weight:600;color:var(--muted)}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;text-align:center;
+  background:var(--panel2);border:1px dashed var(--line);border-radius:8px;padding:20px;cursor:pointer;transition:border-color .15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent)}
+.drop strong{font-weight:600}.drop span{color:var(--muted);font-size:.85rem}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:.875rem;color:var(--muted)}
+.file b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;margin-top:16px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 18px;flex:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.ghost){color:#08101f}}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line);flex:0 0 auto}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.preview{margin-top:14px;border:3px solid var(--line);border-radius:8px;overflow:hidden;background:#000}
+.preview.ok{border-color:var(--ok)}.preview.bad{border-color:var(--bad)}
+.preview video,.preview img{display:block;width:100%;max-height:340px;object-fit:contain;background:#000}
+.pcap{background:var(--panel2);color:var(--muted);font-size:.8rem;padding:8px 10px;overflow-wrap:anywhere}
+.pcap b{color:var(--ink)}
+label.api{display:block;margin-top:18px;font-size:.8rem;color:var(--muted)}
+input[type=text]{font:inherit;width:100%;margin-top:4px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+.gauge{display:block;width:100%;max-width:360px;margin:0 auto}
+.gauge .bg{stroke:var(--track)}
+.gauge .val{stroke:var(--muted);transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.gauge .val.ok{stroke:var(--ok)}.gauge .val.bad{stroke:var(--bad)}.gauge .val.warn{stroke:var(--warn)}
+.gauge .notch{stroke:var(--ink);stroke-width:3}
+.gauge text{fill:var(--ink);font-family:inherit}
+.big{font-size:34px;font-weight:650;font-variant-numeric:tabular-nums}
+.cap{font-size:11px;fill:var(--muted)!important}
+.verdict{text-align:center;margin-top:4px}
+.verdict h3{margin:0;font-size:1.3rem}
+.verdict p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+.verdict.ok h3{color:var(--ok)}.verdict.bad h3{color:var(--bad)}.verdict.warn h3{color:var(--warn)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:16px 0 0;font-size:.875rem;border-top:1px solid var(--line);padding-top:12px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.hist{grid-column:1/-1}
+.hist ul{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.875rem}
+.hist li:last-child{border-bottom:0}
+.empty{color:var(--muted);font-size:.875rem}
+.tag{font-weight:600}.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}.tag.warn{color:var(--warn)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>COR-LVH validation gate</h1>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">Checking API…</span></div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Echo video</h2>
+    <div class="drop" id="drop">
+      <input type="file" id="file" accept=".avi,video/x-msvideo,video/*" aria-label="Choose an .avi video">
+      <strong>Drop an .avi here or click to choose</strong>
+      <span>The center frame is checked</span>
+    </div>
+    <div class="file" id="fileInfo" hidden><b id="fname"></b><span id="fsize"></span></div>
+    <div class="preview" id="preview" hidden>
+      <video id="pv" controls muted playsinline hidden></video>
+      <img id="frameImg" alt="Frame checked by the gate" hidden>
+      <div class="pcap" id="pcap"></div>
+    </div>
+    <div class="row">
+      <button id="go" disabled>Validate video</button>
+      <button class="ghost" id="clear" hidden>Clear</button>
+    </div>
+    <label class="api">API address<input type="text" id="api" value="http://127.0.0.1:8003"></label>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>Result</h2>
+    <svg class="gauge" viewBox="0 0 220 135" role="img" aria-label="Score gauge">
+      <path class="bg" d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100"/>
+      <path class="val" id="val" d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+      <line class="notch" id="notch" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/>
+      <text class="big" id="score" x="110" y="104" text-anchor="middle">–</text>
+      <text class="cap" x="20" y="128" text-anchor="middle">0</text>
+      <text class="cap" x="200" y="128" text-anchor="middle">1</text>
+      <text class="cap" id="thrLabel" x="110" y="126" text-anchor="middle"></text>
+    </svg>
+    <div class="verdict" id="verdict"><h3>Waiting for a video</h3><p>Choose a file and press Validate.</p></div>
+    <dl id="details" hidden></dl>
+  </section>
+
+  <section class="card hist">
+    <h2>This session</h2>
+    <ul id="hist"></ul>
+    <div class="empty" id="histEmpty">No checks yet.</div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const CX = 110, CY = 110, R = 90;
+let chosen = null;
+const apiBase = () => $("api").value.trim().replace(/\/+$/, "");
+const fmtSize = b => b > 1e6 ? (b/1e6).toFixed(2) + " MB" : (b/1e3).toFixed(0) + " KB";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp = v => Math.max(0, Math.min(1, v));
+
+function setNotch(thr){
+  const a = Math.PI * (1 - clamp(thr));
+  const n = $("notch");
+  n.setAttribute("x1", CX + (R - 12) * Math.cos(a)); n.setAttribute("y1", CY - (R - 12) * Math.sin(a));
+  n.setAttribute("x2", CX + (R + 12) * Math.cos(a)); n.setAttribute("y2", CY - (R + 12) * Math.sin(a));
+  n.setAttribute("visibility", "visible");
+  $("thrLabel").textContent = "threshold " + thr;
+}
+function setGauge(score, cls){
+  const v = $("val");
+  v.setAttribute("class", "val " + cls);
+  v.setAttribute("stroke-dashoffset", 100 - clamp(score) * 100);
+  $("score").textContent = score.toFixed(4);
+}
+function resetGauge(){
+  $("val").setAttribute("class", "val"); $("val").setAttribute("stroke-dashoffset", 100);
+  $("score").textContent = "–";
+  $("verdict").className = "verdict";
+  $("verdict").innerHTML = "<h3>Waiting for a video</h3><p>Choose a file and press Validate.</p>";
+  $("details").hidden = true;
+}
+function show(cls, title, text, rows){
+  $("verdict").className = "verdict " + cls;
+  $("verdict").innerHTML = `<h3>${title}</h3><p>${text}</p>`;
+  if (rows){ $("details").innerHTML = rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(""); $("details").hidden = false; }
+  else $("details").hidden = true;
+}
+function addHistory(name, tag, cls, extra){
+  $("histEmpty").hidden = true;
+  const li = document.createElement("li");
+  li.innerHTML = `<span>${esc(name)}</span><span><span class="tag ${cls}">${tag}</span> ${esc(extra)}</span>`;
+  $("hist").prepend(li);
+}
+
+let retryTimer = null;
+async function health(){
+  clearTimeout(retryTimer);
+  try{
+    const j = await (await fetch(apiBase() + "/health")).json();
+    $("dot").className = "dot on";
+    $("statusText").textContent = `Connected · ${j.model} · threshold ${j.threshold}`;
+    setNotch(j.threshold);
+  }catch(e){
+    $("dot").className = "dot off";
+    $("statusText").textContent = "Waiting for the API… start run_api_v2g.bat (retrying every 2 s)";
+    retryTimer = setTimeout(health, 2000);
+  }
+}
+
+function setFile(f){
+  chosen = f;
+  $("fname").textContent = f.name; $("fsize").textContent = fmtSize(f.size);
+  $("fileInfo").hidden = false; $("go").disabled = false; $("clear").hidden = false;
+  resetGauge();
+  showPreview(f);
+}
+let objUrl = null;
+function hidePreview(){
+  const pv = $("pv"); pv.onerror = null; pv.onloadeddata = null; pv.pause(); pv.removeAttribute("src"); pv.load(); pv.hidden = true;
+  if (objUrl){ URL.revokeObjectURL(objUrl); objUrl = null; }
+  if (convUrl){ URL.revokeObjectURL(convUrl); convUrl = null; }
+  $("frameImg").hidden = true; $("frameImg").removeAttribute("src");
+  $("preview").className = "preview"; $("preview").hidden = true;
+}
+function showPreview(f){
+  hidePreview();
+  objUrl = URL.createObjectURL(f);
+  const pv = $("pv");
+  // browsers usually cannot play .avi: if the video cannot be shown, only the checked frame is shown after Validate
+  pv.onloadeddata = () => { pv.hidden = false; };
+  pv.onerror = () => { pv.hidden = true; };
+  pv.src = objUrl;
+  $("preview").hidden = false;
+  $("pcap").innerHTML = `<b>${esc(f.name)}</b> · ${fmtSize(f.size)}<br>The frame checked by the gate appears here after you press Validate.`;
+}
+let convUrl = null;
+async function loadVideo(file){
+  const pv = $("pv");
+  if (!pv.hidden) return;                       // the browser already plays this file
+  try{
+    const fd = new FormData(); fd.append("file", file);
+    const r = await fetch(apiBase() + "/preview", {method:"POST", body: fd});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const blob = await r.blob();
+    if (chosen !== file) return;                // another file was chosen meanwhile
+    if (convUrl) URL.revokeObjectURL(convUrl);
+    convUrl = URL.createObjectURL(blob);
+    pv.onloadeddata = () => { pv.hidden = false; };
+    pv.onerror = () => { pv.hidden = true; };
+    pv.src = convUrl;
+  }catch(e){ /* no video preview (for example ffmpeg is missing): the checked frame stays visible */ }
+}
+function showFrame(o, cls){
+  $("preview").className = "preview " + cls; $("preview").hidden = false;
+  if (o.frame_jpg){ $("frameImg").src = o.frame_jpg; $("frameImg").hidden = false; }
+  $("pcap").innerHTML = `<b>${esc(chosen.name)}</b><br>Frame ${o.center_frame} of ${o.frame_count}: the frame the gate checked`;
+}
+$("file").addEventListener("change", e => e.target.files[0] && setFile(e.target.files[0]));
+$("clear").onclick = () => { chosen = null; $("file").value = ""; $("fileInfo").hidden = true; $("go").disabled = true; $("clear").hidden = true; resetGauge(); hidePreview(); };
+const drop = $("drop");
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => {e.preventDefault(); drop.classList.add("over");}));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => {e.preventDefault(); drop.classList.remove("over");}));
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && setFile(e.dataTransfer.files[0]));
+
+$("go").onclick = async () => {
+  if (!chosen) return;
+  $("go").disabled = true; $("go").textContent = "Validating…";
+  try{
+    const fd = new FormData(); fd.append("file", chosen);
+    const r = await fetch(apiBase() + "/validate", {method:"POST", body:fd});
+    const j = await r.json().catch(() => ({}));
+    if (r.ok){
+      setNotch(j.threshold); setGauge(j.score, "ok");
+      show("ok", "Accepted", "Valid echo. It can go to the next stage.",
+           [["Video", esc(chosen.name)], ["Score", j.score], ["Threshold", j.threshold], ["Center frame", `${j.center_frame} of ${j.frame_count}`]]);
+      showFrame(j, "ok"); loadVideo(chosen);
+      addHistory(chosen.name, "accepted", "ok", `score ${j.score}`);
+    }else{
+      const d = j.detail || {};
+      if (d.error === "invalid_image"){
+        setNotch(d.threshold); setGauge(d.score, "bad");
+        show("bad", "Rejected", "The center frame is not a valid echo. Try a different video.",
+             [["Video", esc(chosen.name)], ["Score", d.score], ["Threshold", d.threshold], ["Center frame", `${d.center_frame} of ${d.frame_count}`]]);
+        showFrame(d, "bad"); loadVideo(chosen);
+        addHistory(chosen.name, "rejected", "bad", `score ${d.score}`);
+      }else{
+        const msg = d.error === "empty_file" ? "The file is empty." : d.error === "unreadable_video"
+          ? "The video could not be read. Check that it is a valid .avi file." : "HTTP " + r.status;
+        resetGauge(); show("warn", "File problem", msg);
+        addHistory(chosen.name, "error", "warn", d.error || r.status);
+      }
+    }
+  }catch(e){
+    resetGauge();
+    show("warn", "Could not reach the API", `Check that the server runs at ${esc(apiBase())} and that CORS is enabled in step5_api_v2g.py.`);
+  }finally{
+    $("go").disabled = false; $("go").textContent = "Validate video";
+  }
+};
+$("api").addEventListener("change", health);
+health();
+</script>
+</body>
+</html>
