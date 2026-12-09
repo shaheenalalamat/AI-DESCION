@@ -1,0 +1,91 @@
+{
+  "checkpoint_sha256": "bbd6b6f15dcf6d422d62ff70b259c4bc8e07a89a8518cc68259c560368150d8c",
+  "onnx_sha256": "aa0ef43daf30b667724aaf640898ffe00e2c534077d5d69bc633887b8865cfa7",
+  "onnx_size_mb": 6.085,
+  "export": "torchscript exporter",
+  "opset": 17,
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      3,
+      224,
+      224
+    ]
+  },
+  "output": {
+    "name": "prob",
+    "shape": [
+      "batch",
+      1
+    ]
+  },
+  "parity": {
+    "images": 421,
+    "max_abs_diff": 1.7881393432617188e-07,
+    "decision_flips": {
+      "0.5": 0,
+      "0.5041": 0
+    },
+    "tolerance": 0.0001
+  },
+  "numpy_vs_torchvision_preprocess_max_diff": 0.0,
+  "threshold_v2h": 0.5041,
+  "latency": {
+    "default_threads": {
+      "preprocess_ms": {
+        "median": 3.49,
+        "mean": 3.712,
+        "p95": 4.86,
+        "min": 3.198,
+        "max": 8.634
+      },
+      "model_ms": {
+        "median": 4.372,
+        "mean": 5.092,
+        "p95": 8.709,
+        "min": 3.313,
+        "max": 17.812
+      },
+      "total_ms": {
+        "median": 8.099,
+        "mean": 8.804,
+        "p95": 13.138,
+        "min": 6.692,
+        "max": 21.381
+      }
+    },
+    "1_thread": {
+      "preprocess_ms": {
+        "median": 2.605,
+        "mean": 2.832,
+        "p95": 4.443,
+        "min": 1.89,
+        "max": 7.994
+      },
+      "model_ms": {
+        "median": 4.403,
+        "mean": 4.776,
+        "p95": 7.27,
+        "min": 3.315,
+        "max": 12.279
+      },
+      "total_ms": {
+        "median": 7.174,
+        "mean": 7.607,
+        "p95": 11.791,
+        "min": 5.456,
+        "max": 16.202
+      }
+    }
+  },
+  "environment": {
+    "torch": "2.14.0+cpu",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.1",
+    "python": "3.11.12",
+    "os": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 12,
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD"
+  }
+}
