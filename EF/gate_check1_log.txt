@@ -1,0 +1,16 @@
+G1 PASS | arch mobilenet_v2 | motion limit 1.0 | min frame prob 0.5
+VAL videos: 1288 | cache frames (114737, 112, 112) uint8
+  200/1288 clips
+  400/1288 clips
+  600/1288 clips
+  800/1288 clips
+  1000/1288 clips
+  1200/1288 clips
+G2 PASS | accepted 1288 of 1288 (100.00%)
+G3 PASS | frozen: 0
+info | verdicts: {'ok': 1288}
+info | motion quantiles {0: 3.7, 0.01: 5.31, 0.05: 6.13, 0.5: 8.66}
+info | avg_prob quantiles {0: 0.9678, 0.01: 1.0, 0.05: 1.0, 0.5: 1.0}
+info | min_prob quantiles {0: 0.807, 0.01: 0.9998, 0.05: 1.0, 0.5: 1.0}
+info | clips with fewer than 64 cached frames: 148
+ALL PASS

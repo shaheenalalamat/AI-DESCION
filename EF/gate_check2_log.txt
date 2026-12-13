@@ -1,0 +1,47 @@
+weights: C:\Users\rahma\OneDrive\Desktop\lvh_check\ef_gatekeeper_mobilenetv2.pth
+data folder: C:\Users\rahma\OneDrive\Desktop\validation
+camus_a4c: 200 images
+v2_valid: 400 images
+v2_invalid: 400 images
+fetal: 1000 images
+  fetal: 500/1000
+  fetal: 1000/1000
+kidney: 1000 images
+  kidney: 500/1000
+  kidney: 1000/1000
+liver: 550 images
+  liver: 500/550
+thyroid: 100 images
+other_medical: 1000 images
+  other_medical: 500/1000
+  other_medical: 1000/1000
+random_images: 1000 images
+  random_images: 500/1000
+  random_images: 1000/1000
+
+kind | n | accepted | share | prob max | prob p99
+camus_a4c      |   200 |   155 |  77.50% | 1.0000 | 0.9999
+v2_valid       |   400 |     0 |   0.00% | 0.0409 | 0.0000
+v2_invalid     |   400 |     0 |   0.00% | 0.0000 | 0.0000
+fetal          |  1000 |   142 |  14.20% | 0.9999 | 0.9990
+kidney         |  1000 |     0 |   0.00% | 0.0000 | 0.0000
+liver          |   550 |     0 |   0.00% | 0.1385 | 0.1088
+thyroid        |   100 |     0 |   0.00% | 0.0000 | 0.0000
+other_medical  |  1000 |     0 |   0.00% | 0.0058 | 0.0003
+random_images  |  1000 |     0 |   0.00% | 0.0033 | 0.0001
+H1 FAIL | kinds above 1% accepted: ['fetal']
+H2 FAIL | CAMUS A4C accepted 155 of 200 (77.50%)
+info | camus_a4c: lowest-probability rejected images:
+    gate_dataset_v2_a4c\train\a4c\patient0031_4CH_ED.png prob 0.0028
+    gate_dataset_v2_a4c\train\a4c\patient0031_4CH_ES.png prob 0.0061
+    gate_dataset_v2_a4c\train\a4c\patient0039_4CH_ES.png prob 0.0085
+info | v2_valid: lowest-probability rejected images:
+    gate_dataset_v2\train\valid\0XAE5B1B4ABF420115_f190.png prob 0.0000
+    gate_dataset_v2\train\valid\0XE8DC2007B4512D30_f127.png prob 0.0000
+    gate_dataset_v2\train\valid\0X2D2DAA6362B62D2B_f105.png prob 0.0000
+info | fetal: highest-probability accepted images:
+    gate_dataset_v2_extra\val\fetal\Patient00905_Plane6_3_of_5.png prob 0.9999
+    gate_dataset_v2_extra\train\fetal\Patient01122_Plane6_2_of_2.png prob 0.9999
+    gate_dataset_v2_extra\train\fetal\Patient00295_Plane4_1_of_1.png prob 0.9998
+saved gate_check2_samples.png (6 images per kind, as the gate sees them)
+SOME FAILED: ['H1', 'H2']

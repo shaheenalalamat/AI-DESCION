@@ -1,0 +1,16 @@
+videos folder: C:\Users\rahma\OneDrive\Desktop\lvh_check | N = 100
+gate weights: C:\Users\rahma\OneDrive\Desktop\lvh_check\ef_gatekeeper_mobilenetv2.pth
+  20/100 videos | 46s
+  40/100 videos | 88s
+  60/100 videos | 124s
+  80/100 videos | 160s
+  100/100 videos | 193s
+Q1 PASS | status counts {'ok': 100}
+Q2 PASS | |pipeline - ensemble file|: mean 0.0009, max 0.0053
+Q4 PASS | low_ef flagged 34 of 100 (cut 54.0)
+made-up noise: warn -> ok_with_warning ef 57.6 gate bad_image | block -> rejected ef None
+made-up frozen: warn -> rejected ef None gate frozen | block -> rejected ef None
+made-up missing: warn -> unreadable ef None gate None | block -> unreadable ef None
+Q3 PASS | noise / frozen / missing behave as written
+info | pipeline EF vs true EF on these 100 videos: MAE 4.906 | 1.95 s per video
+ALL PASS

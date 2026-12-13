@@ -1,0 +1,15 @@
+C1 videos in tracings: 10025 | not in Clean_FileList (excluded): 1 ['0X4F8859C8AB4DA9CB'] | kept: 9931 | skipped (bad tracings): 93
+C2 PASS | corr 0.9966, MAE 0.842, bias -0.447
+C3 PASS | EF_simpson range 4.3..88.0
+C4 PASS | empty masks: 0 of 19862
+C5 PASS | self-intersecting polygons: 0
+C6 PASS | median |rel.error| 0.0052, p95 0.0175, max 0.0871
+C7 PASS | frames with consistent sides: 0.9950 (99 frames not)
+C8 PASS | long axis >= max diameter: 1.0000
+C9 FAIL | apex->base order: 0.9100
+C10 frames with points outside [0,112): 16 | max clipped share 0.0749 | frames with clipped share > 1%: 11
+info: ED earlier than ES in 0.9933 of videos | splits {'TRAIN': 7394, 'VAL': 1273, 'TEST': 1264}
+saved masks_train.npz: 14788 masks
+saved masks_val.npz: 2546 masks
+saved masks_test.npz: 2528 masks
+SOME FAILED: ['C9']

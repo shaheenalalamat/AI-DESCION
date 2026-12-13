@@ -1,0 +1,53 @@
+device: cuda Tesla T4 | torch 2.11.0+cu130
+TRAIN (14788, 112, 112) (7394 videos) | VAL (2546, 112, 112) (1273 videos)
+CHECK ground-truth VAL masks -> EF vs dataset EF: MAE 1.182 bias -0.897 corr 0.9955
+CHECK PASS (matches step 3)
+parameters: 7.76 M | CFG {'seed': 0, 'base': 32, 'batch': 64, 'lr': 0.0003, 'weight_decay': 0.0001, 'epochs': 40, 'schedule': 'cosine to 0, no early stopping'}
+ep 00 | train 0.9949 val 0.7879 dice 0.8941 | EF MAE 10.064 bias -8.952 corr 0.6641 nan 0 | seg-only MAE 9.425 | lr 3.0e-04 32s * best
+ep 01 | train 0.6160 val 0.4820 dice 0.9179 | EF MAE 6.996 bias -3.859 corr 0.7404 nan 0 | seg-only MAE 6.772 | lr 3.0e-04 35s * best
+ep 02 | train 0.3703 val 0.2997 dice 0.9216 | EF MAE 6.774 bias -2.678 corr 0.6935 nan 0 | seg-only MAE 6.689 | lr 3.0e-04 38s * best
+ep 03 | train 0.2410 val 0.2234 dice 0.9177 | EF MAE 6.431 bias -1.790 corr 0.7358 nan 0 | seg-only MAE 6.414 | lr 2.9e-04 35s * best
+ep 04 | train 0.1818 val 0.1848 dice 0.9188 | EF MAE 6.528 bias -1.115 corr 0.7017 nan 0 | seg-only MAE 6.565 | lr 2.9e-04 37s 
+ep 05 | train 0.1521 val 0.1603 dice 0.9197 | EF MAE 6.815 bias -3.245 corr 0.7384 nan 1 | seg-only MAE 6.632 | lr 2.8e-04 36s 
+ep 06 | train 0.1351 val 0.1623 dice 0.9142 | EF MAE 7.930 bias -4.846 corr 0.6269 nan 0 | seg-only MAE 7.606 | lr 2.8e-04 36s 
+ep 07 | train 0.1237 val 0.1382 dice 0.9243 | EF MAE 6.648 bias -2.570 corr 0.7612 nan 0 | seg-only MAE 6.558 | lr 2.7e-04 36s 
+ep 08 | train 0.1143 val 0.1408 dice 0.9209 | EF MAE 6.572 bias -1.031 corr 0.7375 nan 0 | seg-only MAE 6.660 | lr 2.6e-04 36s 
+ep 09 | train 0.1067 val 0.1380 dice 0.9221 | EF MAE 7.330 bias -3.847 corr 0.6960 nan 0 | seg-only MAE 7.078 | lr 2.6e-04 36s 
+ep 10 | train 0.0989 val 0.1485 dice 0.9163 | EF MAE 7.152 bias -2.358 corr 0.7012 nan 0 | seg-only MAE 7.121 | lr 2.5e-04 36s 
+ep 11 | train 0.0944 val 0.1498 dice 0.9143 | EF MAE 7.276 bias -1.440 corr 0.6517 nan 0 | seg-only MAE 7.337 | lr 2.4e-04 36s 
+ep 12 | train 0.0869 val 0.1405 dice 0.9196 | EF MAE 7.165 bias -1.448 corr 0.6935 nan 1 | seg-only MAE 7.167 | lr 2.3e-04 36s 
+ep 13 | train 0.0807 val 0.1389 dice 0.9211 | EF MAE 7.343 bias -2.306 corr 0.6234 nan 1 | seg-only MAE 7.334 | lr 2.2e-04 36s 
+ep 14 | train 0.0765 val 0.1470 dice 0.9165 | EF MAE 7.381 bias -1.252 corr 0.6486 nan 1 | seg-only MAE 7.437 | lr 2.1e-04 36s 
+ep 15 | train 0.0714 val 0.1445 dice 0.9188 | EF MAE 7.558 bias -1.229 corr 0.5161 nan 1 | seg-only MAE 7.648 | lr 2.0e-04 36s 
+ep 16 | train 0.0669 val 0.1442 dice 0.9196 | EF MAE 7.513 bias -1.672 corr 0.4955 nan 1 | seg-only MAE 7.541 | lr 1.9e-04 36s 
+ep 17 | train 0.0624 val 0.1435 dice 0.9204 | EF MAE 7.317 bias -1.685 corr 0.6119 nan 1 | seg-only MAE 7.339 | lr 1.7e-04 36s 
+ep 18 | train 0.0574 val 0.1461 dice 0.9200 | EF MAE 7.416 bias -1.777 corr 0.5759 nan 0 | seg-only MAE 7.416 | lr 1.6e-04 36s 
+ep 19 | train 0.0537 val 0.1475 dice 0.9205 | EF MAE 7.784 bias -3.006 corr 0.4661 nan 0 | seg-only MAE 7.693 | lr 1.5e-04 36s 
+ep 20 | train 0.0511 val 0.1467 dice 0.9223 | EF MAE 7.386 bias -2.923 corr 0.5738 nan 1 | seg-only MAE 7.269 | lr 1.4e-04 36s 
+ep 21 | train 0.0470 val 0.1493 dice 0.9221 | EF MAE 7.272 bias -2.812 corr 0.6078 nan 1 | seg-only MAE 7.187 | lr 1.3e-04 36s 
+ep 22 | train 0.0443 val 0.1520 dice 0.9214 | EF MAE 7.311 bias -2.449 corr 0.5629 nan 1 | seg-only MAE 7.239 | lr 1.1e-04 36s 
+ep 23 | train 0.0410 val 0.1528 dice 0.9220 | EF MAE 7.487 bias -2.964 corr 0.5232 nan 0 | seg-only MAE 7.382 | lr 1.0e-04 36s 
+ep 24 | train 0.0382 val 0.1570 dice 0.9211 | EF MAE 7.395 bias -2.450 corr 0.5440 nan 1 | seg-only MAE 7.342 | lr 9.3e-05 36s 
+ep 25 | train 0.0359 val 0.1587 dice 0.9213 | EF MAE 7.292 bias -2.419 corr 0.5618 nan 1 | seg-only MAE 7.225 | lr 8.2e-05 36s 
+ep 26 | train 0.0338 val 0.1617 dice 0.9209 | EF MAE 7.426 bias -2.401 corr 0.5245 nan 1 | seg-only MAE 7.368 | lr 7.2e-05 36s 
+ep 27 | train 0.0319 val 0.1670 dice 0.9189 | EF MAE 7.162 bias -1.746 corr 0.6110 nan 1 | seg-only MAE 7.140 | lr 6.2e-05 36s 
+ep 28 | train 0.0302 val 0.1643 dice 0.9216 | EF MAE 7.347 bias -2.759 corr 0.5618 nan 1 | seg-only MAE 7.251 | lr 5.3e-05 36s 
+ep 29 | train 0.0281 val 0.1682 dice 0.9199 | EF MAE 7.226 bias -1.918 corr 0.5728 nan 1 | seg-only MAE 7.212 | lr 4.4e-05 36s 
+ep 30 | train 0.0265 val 0.1674 dice 0.9216 | EF MAE 7.346 bias -2.455 corr 0.5312 nan 1 | seg-only MAE 7.283 | lr 3.6e-05 36s 
+ep 31 | train 0.0252 val 0.1685 dice 0.9217 | EF MAE 7.320 bias -2.621 corr 0.5548 nan 1 | seg-only MAE 7.228 | lr 2.9e-05 36s 
+ep 32 | train 0.0240 val 0.1709 dice 0.9216 | EF MAE 7.435 bias -2.976 corr 0.5242 nan 1 | seg-only MAE 7.311 | lr 2.2e-05 36s 
+ep 33 | train 0.0233 val 0.1716 dice 0.9215 | EF MAE 7.297 bias -2.480 corr 0.5453 nan 1 | seg-only MAE 7.224 | lr 1.6e-05 36s 
+ep 34 | train 0.0226 val 0.1729 dice 0.9215 | EF MAE 7.413 bias -2.619 corr 0.5198 nan 1 | seg-only MAE 7.333 | lr 1.1e-05 36s 
+ep 35 | train 0.0220 val 0.1742 dice 0.9215 | EF MAE 7.359 bias -2.545 corr 0.5441 nan 1 | seg-only MAE 7.275 | lr 7.3e-06 37s 
+ep 36 | train 0.0215 val 0.1749 dice 0.9215 | EF MAE 7.337 bias -2.502 corr 0.5472 nan 1 | seg-only MAE 7.258 | lr 4.1e-06 36s 
+ep 37 | train 0.0212 val 0.1754 dice 0.9213 | EF MAE 7.354 bias -2.431 corr 0.5359 nan 1 | seg-only MAE 7.289 | lr 1.8e-06 36s 
+ep 38 | train 0.0210 val 0.1755 dice 0.9213 | EF MAE 7.341 bias -2.435 corr 0.5461 nan 1 | seg-only MAE 7.271 | lr 4.6e-07 36s 
+ep 39 | train 0.0209 val 0.1756 dice 0.9213 | EF MAE 7.361 bias -2.475 corr 0.5377 nan 1 | seg-only MAE 7.290 | lr 0.0e+00 36s 
+reference only (epoch with the lowest VAL score, chosen on a noisy metric): EF MAE 6.431 Dice 0.9177
+FINAL EPOCH (VAL, the reported model): Dice 0.9213 | EF MAE 7.361 bias -2.475 corr 0.5377 | |err|>5: 50.3535% | NaN videos 1 | seg-only MAE (vs EF of GT masks) 7.290
+V1 FAIL | final-epoch VAL EF MAE 7.361 (< 6.35)
+V2 PASS | std of VAL EF MAE over the last 5 epochs 0.011 (< 0.36) | values [7.359, 7.337, 7.354, 7.341, 7.361]
+reference ceilings (step 3, perfect masks): MAE 1.182 on VAL | 1 px smaller: MAE 2.783 | 1 px bigger: MAE 4.077 (ALL videos)
+info | both frames exact=False: n=959 EF MAE 7.651 bias -2.534 Dice ED 0.9314 ES 0.9092
+info | both frames exact=True: n=314 EF MAE 6.478 bias -2.294 Dice ED 0.9341 ES 0.9146
+worst 10 VAL videos by |error|: 0X374099556945A9EA(-490.7), 0X62473A8FCF726A75(-161.4), 0X74C54B277B5B012A(-64.9), 0X3901B0181816DDB2(-58.6), 0X50807FBC49B44ED4(-50.7), 0X6325022EA6862495(-50.2), 0X1F7896620951FFD(-44.5), 0X7EBF7E6F42E75FC3(-36.9), 0X5F4B5FB16CE96C06(-35.5), 0X74D8C8C813E756D9(-35.0)
