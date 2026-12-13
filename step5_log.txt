@@ -1,0 +1,10 @@
+splits used: ('train', 'val') | videos (.avi) found: 10030
+R1 PASS | videos found: 8667 of 8667
+read train: 14788 frames from 7394 videos
+read val: 2546 frames from 1273 videos
+R2 PASS | real frame count == NumberOfFrames: 1.0000 (0 videos differ)
+R3 PASS | not read: 0 | wrong shape: 0 of 17334
+R4 PASS | EVEN frames identical to the cache (max diff <= 1): 1.0000 of 8781 | largest difference 0
+R5 PASS | mask darker than its ring: 0.9998 | shifted control 0.3093
+info | ODD frames (n=8553): exact frame vs the previous cached frame used before: mean |diff| 5.85 gray levels, mean of the max |diff| 121
+ALL PASS
