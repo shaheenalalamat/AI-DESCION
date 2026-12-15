@@ -1,1 +1,5 @@
 torch, torchvision, opencv-python, numpy
+الاصدارات numpy==2.4.4
+opencv-python==4.13.0.92
+torch==2.15.0
+torchvision==0.29.2
